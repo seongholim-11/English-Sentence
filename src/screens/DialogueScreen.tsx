@@ -297,7 +297,7 @@ const styles = createStyles(() => ({
   segment: { flexDirection: 'row', gap: 4, padding: 4, borderRadius: 14, backgroundColor: colors.segment },
   segBtn: { flex: 1, minHeight: 34, paddingVertical: 6, paddingHorizontal: 4, borderRadius: 11, alignItems: 'center', justifyContent: 'center' },
   segOn: { backgroundColor: colors.white, boxShadow: '0 1px 3px rgba(21,23,28,0.12)' },
-  lines: { gap: 12, paddingVertical: 4 },
+  lines: { gap: 12, paddingVertical: 6, paddingHorizontal: 6 },
   actions: { flexDirection: 'row', gap: 10 },
   bubble: { maxWidth: '82%', paddingVertical: 12, paddingHorizontal: 14, gap: 4 },
   bubbleA: {

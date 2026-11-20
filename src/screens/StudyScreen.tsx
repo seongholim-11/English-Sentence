@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { ComponentRef, useEffect, useRef } from 'react';
 import { Pressable, ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -42,6 +42,8 @@ export function StudyScreen({ deck, title, subtitle, queue, pos, revealed, rate,
 
   // 예문은 영단어·구동사 덱에만 있다 (문장 덱의 ex는 힌트)
   const hasExample = deck !== 'sentences';
+
+  const scroll = useRef<ComponentRef<typeof ScrollView>>(null);
 
   const speakExample = () => say(card.ex, rate);
 
@@ -92,9 +94,18 @@ export function StudyScreen({ deck, title, subtitle, queue, pos, revealed, rate,
           </Pressable>
           </View>
         </View>
-        <ScrollView style={styles.scroll} contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
-        <View style={styles.tapArea}>
-        <Pressable accessibilityRole="button" accessibilityHint={revealed ? '누르면 카드를 다시 가려요' : '누르면 뜻과 예문을 보여 줘요'} onPress={onToggle} style={styles.tapContent}>
+        <ScrollView
+          ref={scroll}
+          style={styles.scroll}
+          contentContainerStyle={styles.scrollContent}
+          showsVerticalScrollIndicator={false}
+          // 뜻은 버튼 바로 위(목록 끝)에 놓이므로, 넘칠 때는 끝으로 내려 뜻이 보이게 한다
+          onContentSizeChange={() => {
+            if (revealed) scroll.current?.scrollToEnd({ animated: false });
+          }}
+        >
+        {/* 앞면은 위에, 남는 공간은 비워 두고 뜻·예문은 아래쪽 버튼 바로 위에 놓는다 */}
+        <Pressable accessibilityRole="button" accessibilityHint={revealed ? '누르면 카드를 다시 가려요' : '누르면 뜻과 예문을 보여 줘요'} onPress={onToggle} style={styles.tapArea}>
         <View style={styles.front}>
           <Txt size={meta.bigFront ? (compact ? 36 : 44) : compact ? 24 : 28} weight={700} lineHeight={1.2} style={{ letterSpacing: meta.bigFront ? -0.88 : -0.56 }}>
             {card.front}
@@ -105,18 +116,15 @@ export function StudyScreen({ deck, title, subtitle, queue, pos, revealed, rate,
             </Txt>
           )}
         </View>
-        {revealed ? (
-          <View style={{ gap: compact ? 8 : 12 }}>
-            <DashedLine />
-            <View style={{ gap: compact ? 8 : 12, paddingTop: compact ? 0 : 6 }}>
-              <Txt size={compact ? 19 : 22} weight={600} lineHeight={1.35}>
-                {card.back}
-              </Txt>
-            </View>
-          </View>
-        ) : null}
         </Pressable>
-        {revealed ? <View style={{ paddingTop: compact ? 8 : 12 }}>
+        {revealed ? (
+          <View style={{ gap: compact ? 8 : 12, paddingTop: compact ? 8 : 12 }}>
+          <Pressable accessibilityRole="button" accessibilityHint="누르면 카드를 다시 가려요" onPress={onToggle} style={{ gap: compact ? 8 : 12 }}>
+            <DashedLine />
+            <Txt size={compact ? 19 : 22} weight={600} lineHeight={1.35} style={{ paddingTop: compact ? 0 : 6 }}>
+              {card.back}
+            </Txt>
+          </Pressable>
           <View style={styles.example}>
             <View style={styles.exampleText}>
               <Txt size={compact ? 14 : 15} lineHeight={1.4}>
@@ -138,9 +146,8 @@ export function StudyScreen({ deck, title, subtitle, queue, pos, revealed, rate,
               </Pressable>
             ) : null}
           </View>
-        </View> : null}
-        <Pressable accessible={false} focusable={false} onPress={onToggle} style={{ flexGrow: 1 }} />
-        </View>
+          </View>
+        ) : null}
         </ScrollView>
         <View style={styles.cardButtons}>
             <Pressable
@@ -221,11 +228,11 @@ const styles = createStyles(() => ({
   // 내용이 짧으면 스크롤 없이 카드를 채우고, 길어서 넘칠 때만 스크롤된다
   scroll: { flex: 1, minHeight: 0 },
   scrollContent: { flexGrow: 1 },
+  // 앞면 + 남는 공간 전체가 탭 영역이다 (뜻이 펼쳐지면 이 영역만 줄어들고 버튼은 그대로)
   tapArea: { flexGrow: 1 },
-  tapContent: { gap: 12 },
   reveal: { backgroundColor: colors.exampleBg },
   cardButtons: { flexDirection: 'row', gap: 8 },
-  front: { flex: 1, justifyContent: 'center', gap: 10 },
+  front: { gap: 10 },
   example: { flexDirection: 'row', alignItems: 'center', gap: 8, padding: 12, borderRadius: 14, backgroundColor: colors.exampleBg },
   exampleText: { flex: 1, minWidth: 0, gap: 4 },
   exampleBtn: { width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.accentTint },

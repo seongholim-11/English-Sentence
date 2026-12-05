@@ -15,7 +15,7 @@ type Props = {
   onBack: () => void;
 };
 
-// 짧은글 한 편마다 카드 하나: 대화문 목록과 같은 모양
+// 짧은글 한 편마다 카드 하나(두 열): 대화문 목록과 같은 모양
 export function PassageListScreen({ progress, onOpen, onBack }: Props) {
   const insets = useSafeAreaInsets();
   const scroll = useRef<ComponentRef<typeof ScrollView>>(null);
@@ -49,7 +49,7 @@ export function PassageListScreen({ progress, onOpen, onBack }: Props) {
       </View>
       <Bar pct={(done.size / passages.length) * 100} color={meta.color} track={colors.border} height={6} />
 
-      <ScrollView ref={scroll} style={{ flex: 1 }} contentContainerStyle={{ gap: 12 }} showsVerticalScrollIndicator={false}>
+      <ScrollView ref={scroll} style={{ flex: 1 }} contentContainerStyle={styles.grid} showsVerticalScrollIndicator={false}>
         {passages.map((p, i) => {
           const finished = done.has(p.id);
           const current = p.id === pos;
@@ -64,20 +64,20 @@ export function PassageListScreen({ progress, onOpen, onBack }: Props) {
                 current && { borderColor: meta.color, borderWidth: 2 },
               ]}
             >
-              <View style={styles.top}>
-                <View style={{ flex: 1, flexDirection: 'row', alignItems: 'baseline', gap: 10 }}>
-                  <Txt size={30} weight={700} color={finished ? meta.deep : colors.ink} tabular style={{ letterSpacing: -0.9 }}>
+              <View style={{ gap: 4 }}>
+                <View style={styles.top}>
+                  <Txt size={28} weight={700} color={finished ? meta.deep : colors.ink} tabular style={{ letterSpacing: -0.9 }}>
                     {String(i + 1)}
                   </Txt>
-                  <Txt size={16} weight={600} numberOfLines={2} style={{ flex: 1 }}>
-                    {p.title}
-                  </Txt>
+                  {state !== '미완료' && (
+                    <Txt size={12} weight={500} color={colors.muted}>
+                      {state}
+                    </Txt>
+                  )}
                 </View>
-                {state !== '미완료' && (
-                  <Txt size={12} weight={500} color={colors.muted}>
-                    {state}
-                  </Txt>
-                )}
+                <Txt size={15} weight={600} numberOfLines={2}>
+                  {p.title}
+                </Txt>
               </View>
               <Txt size={12} color={colors.muted} numberOfLines={1}>
                 {`${LEVEL_LABEL[p.level]} · ${p.sentences.length}문장`}
@@ -94,15 +94,18 @@ export function PassageListScreen({ progress, onOpen, onBack }: Props) {
 const styles = createStyles(() => ({
   root: { flex: 1, paddingHorizontal: 20, gap: 16 },
   header: { flexDirection: 'row', alignItems: 'center', gap: 12 },
+  // 두 열로 놓는다. 같은 줄의 카드는 높이가 같아진다
+  grid: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', rowGap: 12 },
   card: {
-    minHeight: 140,
+    width: '48%',
+    minHeight: 156,
     justifyContent: 'space-between',
     gap: 8,
-    padding: 16,
+    padding: 12,
     backgroundColor: colors.white,
     borderWidth: 1,
     borderColor: colors.border,
     borderRadius: 22,
   },
-  top: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline', gap: 8 },
+  top: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline', gap: 6 },
 }));

@@ -9,8 +9,6 @@ import { dialogues } from '../data/dialogues';
 import { Progress } from '../progress';
 import { colors, createStyles } from '../theme';
 
-const CARD_H = 160;
-const GAP = 12;
 const LABEL = (i: number, title: string, state: string) => `${i + 1}편 ${title} 암기, ${state}`;
 
 type Props = {
@@ -19,7 +17,7 @@ type Props = {
   onBack: () => void;
 };
 
-// 대화문 한 편마다 카드 하나: 영단어·구동사·문장 덱의 세트 목록과 같은 모양
+// 대화문 한 편마다 카드 하나(두 열): 영단어·구동사·문장 덱의 세트 목록과 같은 모양
 export function DialogueListScreen({ progress, onOpen, onBack }: Props) {
   const insets = useSafeAreaInsets();
   const scroll = useRef<ComponentRef<typeof ScrollView>>(null);
@@ -53,7 +51,7 @@ export function DialogueListScreen({ progress, onOpen, onBack }: Props) {
       </View>
       <Bar pct={(done.size / dialogues.length) * 100} color={meta.color} track={colors.border} height={6} />
 
-      <ScrollView ref={scroll} style={{ flex: 1 }} contentContainerStyle={{ gap: GAP }} showsVerticalScrollIndicator={false}>
+      <ScrollView ref={scroll} style={{ flex: 1 }} contentContainerStyle={styles.grid} showsVerticalScrollIndicator={false}>
         {dialogues.map((d, i) => {
           const finished = done.has(i);
           const state = finished ? '완료' : i === pos ? '이어서' : '미완료';
@@ -67,17 +65,17 @@ export function DialogueListScreen({ progress, onOpen, onBack }: Props) {
                 i === pos && { borderColor: meta.color, borderWidth: 2 },
               ]}
             >
-              <View style={styles.top}>
-                <View style={{ flex: 1, flexDirection: 'row', alignItems: 'baseline', gap: 10 }}>
-                  <Txt size={30} weight={700} color={finished ? meta.deep : colors.ink} tabular style={{ letterSpacing: -0.9 }}>
+              <View style={{ gap: 4 }}>
+                <View style={styles.top}>
+                  <Txt size={28} weight={700} color={finished ? meta.deep : colors.ink} tabular style={{ letterSpacing: -0.9 }}>
                     {String(i + 1)}
                   </Txt>
-                  <Txt size={16} weight={600} numberOfLines={2} style={{ flex: 1 }}>
-                    {d.title}
+                  <Txt size={12} weight={500} color={colors.muted}>
+                    {finished ? '완료' : i === pos ? '이어서' : `${d.lines.length}줄`}
                   </Txt>
                 </View>
-                <Txt size={12} weight={500} color={colors.muted}>
-                  {finished ? '완료' : i === pos ? '이어서' : `${d.lines.length}줄`}
+                <Txt size={15} weight={600} numberOfLines={2}>
+                  {d.title}
                 </Txt>
               </View>
               <Txt size={12} color={colors.muted} numberOfLines={1}>
@@ -95,15 +93,18 @@ export function DialogueListScreen({ progress, onOpen, onBack }: Props) {
 const styles = createStyles(() => ({
   root: { flex: 1, paddingHorizontal: 20, gap: 16 },
   header: { flexDirection: 'row', alignItems: 'center', gap: 12 },
+  // 두 열로 놓는다. 같은 줄의 카드는 높이가 같아진다
+  grid: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', rowGap: 12 },
   card: {
-    minHeight: CARD_H,
+    width: '48%',
+    minHeight: 156,
     justifyContent: 'space-between',
     gap: 8,
-    padding: 16,
+    padding: 12,
     backgroundColor: colors.white,
     borderWidth: 1,
     borderColor: colors.border,
     borderRadius: 22,
   },
-  top: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline', gap: 8 },
+  top: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline', gap: 6 },
 }));

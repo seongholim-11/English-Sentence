@@ -1,4 +1,20 @@
-# App Review 답변 자료 (Guideline 2.1 — Information Needed)
+# App Review 자료
+
+## 1.1.0 심사 메모 (이번 업데이트에 붙여 넣기)
+
+계정이 없으므로 로그인 정보 칸은 비워 둡니다. 아래 영문을 **앱 심사 정보 → 메모**에 넣으세요. 예전 메모의 "화면 녹화를 첨부했다"는 문장은 영상을 첨부하지 않으면 지워야 합니다.
+
+```
+Version 1.1.0 adds one content deck, "Passages" (짧은글): 30 short everyday texts for listening and repeating.
+How to try it: tap the "덱" (Decks) tab > "짧은글" > any "듣기" button. "전체 듣기" plays the whole text. "따라 읽기" plays one sentence, then pauses so the learner can repeat it aloud. The app does NOT use the microphone and records nothing.
+The screen is kept awake only while audio is playing.
+Other changes: lists inside each deck are now shown in two columns.
+No account, login, ads, in-app purchases, analytics or server. All audio is bundled (generated during development with Google Cloud Text-to-Speech) and works offline.
+```
+
+---
+
+# 이전 심사 답변 자료 (Guideline 2.1 — Information Needed)
 
 심사팀이 요청한 정보입니다. **앱 코드는 바꿀 필요 없이** 아래 3가지를 하면 돼요.
 

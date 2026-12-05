@@ -50,3 +50,6 @@ assets/audio-samples/
 docs/store-previews/pair-check*.png
 docs/store-previews/header-search/_check-*.png
 docs/store-previews/header-search/_raw-*.png
+
+# 스크린샷용 학습 상태(make-seed.cjs가 만든다)
+docs/store-previews/src/seed.json

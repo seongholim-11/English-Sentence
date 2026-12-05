@@ -1,5 +1,7 @@
 # 링고루프 앱스토어 미리보기
 
+> **1.1.0부터 (9장):** 원본 캡처는 `make-seed.cjs` → `capture-raw.mjs`, 빌드는 `build.mjs`·`build-ipad.mjs`, 렌더링은 `render.mjs`를 씁니다. 자세한 순서는 `docs/store-listing.md`의 "스크린샷". 아래 내용과 `round-*`, `fix-*`, `finish*`, `capture-ipad-01.mjs`는 첫 출시(8장) 때의 기록이라 다시 실행하지 않습니다.
+
 최종 PNG 8장: `../iphone-6.9/01-loop.png` ~ `08-stats.png`.
 각 1320×2868 px. `../pair-check.png`는 2640×2868 px, `../overview.png`는 전체 축소 보기.
 `../index.html`에서 8장의 원본을 클릭해 확인할 수 있다.

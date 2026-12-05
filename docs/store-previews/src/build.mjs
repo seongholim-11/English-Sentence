@@ -9,7 +9,7 @@ const regular = await data('node_modules/@expo-google-fonts/ibm-plex-sans-kr/400
 const space = await data('node_modules/@expo-google-fonts/space-grotesk/700Bold/SpaceGrotesk_700Bold.ttf','font/ttf');
 const icon = await data('assets/icon.png','image/png');
 const screens = {};
-for (const n of ['01-home','02-decks','03-study','04-quiz','05-dialogue','06-stats']) screens[n] = await data(`docs/screenshots/iphone-6.9/${n}.png`,'image/png');
+for (const n of ['01-home','02-decks','03-study','04-quiz','05-dialogue','06-stats','07-passage']) screens[n] = await data(`docs/screenshots/iphone-6.9/${n}.png`,'image/png');
 const phone = (screen,cls='') => `<div class="phone ${cls}"><div class="display"><div class="status"><span>9:41</span><i></i><svg viewBox="0 0 110 32"><path d="M3 27V22M13 27V16M23 27V9M33 27V3" stroke="currentColor" stroke-width="7"/><path d="M48 11q15-14 30 0M54 18q9-9 18 0" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="63" cy="25" r="3"/><rect x="86" y="5" width="19" height="23" rx="5" fill="none" stroke="currentColor" stroke-width="3"/><rect x="90" y="9" width="11" height="15" rx="2"/></svg></div><img class="app-screen" src="${screens[screen]}" alt="${screen}"></div><b class="side"></b></div>`;
 const header = (a,b,sub,cls='') => `<header class="${cls}"><h1><span>${a}</span><strong>${b}</strong></h1><p>${sub}</p></header>`;
 const loop = `<svg class="loop" viewBox="0 0 2640 2868" fill="none"><path d="M2200 2050C2420 1480 2040 930 1450 1080C920 1215 670 1920 1160 2320C1450 2560 1850 2460 2060 2230" stroke="white" stroke-width="140"/><path d="M1955 2200L2082 2425L2220 2140Z" fill="white"/><path d="M270 1810C-50 1380 210 940 650 985" stroke="white" stroke-width="80"/><path d="M580 850L765 1005L535 1090Z" fill="white"/></svg>`;
@@ -27,13 +27,14 @@ const finalCss = `.s4 .phone,.s7 .phone{top:855px}
 .s7 .display{position:relative}
 .s7 .display:after{content:'';position:absolute;z-index:2;left:0;right:0;top:calc(100px + (100% - 100px)*.068);height:calc((100% - 100px)*.031);background:#f3f3ef;pointer-events:none}`;
 const slides = {
-pair:`<main class="stage blue pair">${loop}${header('한 번 보고 끝내지 말고','다시 돌려 보세요','영어 회독 앱 링고루프')}${header('돌려 볼수록','익숙해져요','영단어 · 구동사 · 문장 · 대화문을 카드로 한 바퀴씩','right-head')}<img class="intro-icon" src="${icon}" alt="링고루프">${phone('03-study')}<div class="chips"><div class="chip">영단어<b>2,072</b></div><div class="chip">구동사<b>100</b></div><div class="chip">문장<b>500</b></div><div class="chip">대화문<b>50<small>편</small></b></div></div></main>`,
+pair:`<main class="stage blue pair">${loop}${header('한 번 보고 끝내지 말고','다시 돌려 보세요','영어 회독 앱 링고루프')}${header('돌려 볼수록','익숙해져요','단어부터 짧은글까지 한 바퀴씩','right-head')}<img class="intro-icon" src="${icon}" alt="링고루프">${phone('03-study')}<div class="chips"><div class="chip">영단어<b>2,072</b></div><div class="chip">구동사<b>100</b></div><div class="chip">문장<b>500</b></div><div class="chip">대화문<b>50<small>편</small></b></div><div class="chip">짧은글<b>30<small>편</small></b></div></div></main>`,
 3:`<main class="stage s3"><div class="halo"></div>${header('잊을 때쯤','다시 나와요','1·3·7·14·30일 간격 복습')}${phone('01-home')}</main>`,
 4:`<main class="stage s4"><div class="halo"></div>${header('탭해서 확인하고','알아요·다시 볼래요','예문과 발음까지 한 번에')}${phone('03-study')}</main>`,
-5:`<main class="stage s5"><div class="halo"></div>${header('단어부터 대화문까지','한 곳에서','세트로 나눠 부담 없이 시작')}${phone('02-decks')}</main>`,
+5:`<main class="stage s5"><div class="halo"></div>${header('단어부터 짧은글까지','한 곳에서','세트로 나눠 부담 없이 시작')}${phone('02-decks')}</main>`,
 6:`<main class="stage blue s6">${header('세트마다','퀴즈로 확인','뜻 고르기 · 빈칸 채우기')}${phone('04-quiz')}</main>`,
 7:`<main class="stage s7"><div class="halo"></div>${header('대화를 가리고','말해 보세요','전체 듣기 · 표현 설명')}${phone('05-dialogue')}</main>`,
-8:`<main class="stage blue s8">${header('가입도 광고도 없이','내 기록은 내 기기에','인터넷 없이도 들을 수 있는 영어 발음')}${phone('06-stats')}</main>`
+8:`<main class="stage blue s8">${header('가입도 광고도 없이','내 기록은 내 기기에','인터넷 없이도 들을 수 있는 영어 발음')}${phone('06-stats')}</main>`,
+9:`<main class="stage s9"><div class="halo"></div>${header('듣고, 따라 읽고','입에 붙여요','짧은글 30편 · 문장마다 따라 읽는 쉼')}${phone('07-passage')}</main>`
 };
 await fs.mkdir(`${out}/iphone-6.9`,{recursive:true});
 await fs.writeFile(`${out}/src/previews.html`,`<!doctype html><html lang="ko"><meta charset="utf-8"><title>링고루프 앱스토어 미리보기</title><style>${css}${finalCss}</style><body><script>const slides=${JSON.stringify(slides)};const id=new URLSearchParams(location.search).get('slide')||'pair';document.body.innerHTML=slides[id];if(id==='pair'&&new URLSearchParams(location.search).get('half')==='2')document.querySelector('main').style.left='-1320px';</script></body></html>`);

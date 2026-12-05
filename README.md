@@ -51,7 +51,7 @@ src/audio/               음성 파일 목록(manifest.ts는 자동 생성)
 src/data/                단어·구동사·문장·대화문·짧은글 데이터
 src/components/          공통 텍스트(폰트), 아이콘, 버튼
 src/screens/             홈 · 덱 · 세트 목록 · 학습 · 퀴즈 · 대화문 · 짧은글 · 기록 · 설정
-docs/                    스토어 문구, 출시 가이드(release-guide.md), 스크린샷
+docs/                    스토어 문구, 출시 가이드(release-guide.md), 스크린샷·미리보기
 ```
 
 디자인은 첨부된 HTML 시안(홈, 학습 앞면, 뜻 보기, 대화문, 회독 완료)을 그대로 옮겼습니다. 폰트는 Space Grotesk와 IBM Plex Sans KR을 씁니다.

@@ -1,6 +1,6 @@
 # 링고루프 — 영어 회독 앱
 
-원어민이 일상 회화에서 자주 쓰는 **단어**와 **구동사**를 카드로 외우고, 그 표현으로 만든 **문장**과 **대화문**으로 복습하는 React Native(Expo) 앱입니다.
+원어민이 일상 회화에서 자주 쓰는 **단어**와 **구동사**를 카드로 외우고, 그 표현으로 만든 **문장**과 **대화문**으로 복습하고, **짧은글**로 듣고 따라 읽는 React Native(Expo) 앱입니다.
 
 ## 콘텐츠
 
@@ -10,8 +10,9 @@
 | 구동사 | put off, figure out, run into, catch up 같은 구동사 · 예문 | 100장 |
 | 문장 | 한국어를 보고 영어로 말해 보기 (위 단어·구동사 활용) | 500장 |
 | 대화문 | 상황별 6줄 대화, 영어/한국어 가리기 | 50편 |
+| 짧은글 | 5~8문장 생활 글(초급·중급·고급), 전체 듣기·따라 읽기 | 30편 |
 
-콘텐츠는 `src/data/decks.ts`, `src/data/dialogues.ts`에 있어서 카드를 쉽게 추가할 수 있습니다.
+콘텐츠는 `src/data/decks.ts`, `src/data/dialogues.ts`, `src/data/passages.ts`에 있어서 카드를 쉽게 추가할 수 있습니다.
 
 영단어 덱의 빈도순 단어는 `src/data/frequency/part1~4.ts`에 `[단어, 품사, 발음기호, 뜻, 예문, 예문 해석]` 형식으로 들어 있습니다.
 단어 선정은 OpenSubtitles 영어 자막 빈도 목록([FrequencyWords](https://github.com/hermitdave/FrequencyWords))을 원형 기준으로 묶어 순위를 매기고,
@@ -23,6 +24,7 @@
 - 카드를 탭하면 뜻과 예문이 나옵니다. **알아요 / 다시 볼래요**로 채점합니다.
 - 세트 한 바퀴(회독)가 끝나면 **다시 볼 카드만** 다음 회독에 남습니다.
 - 대화문은 50편을 카드 목록에서 골라, 영어 또는 한국어를 가리고 말풍선을 탭해서 하나씩 확인합니다. 전체 듣기와 표현(뜻·예문) 설명이 있습니다.
+- 짧은글은 문장을 순서대로 듣거나(전체 듣기), 문장마다 쉼을 두고 따라 읽습니다(따라 읽기). 가리기와 회독은 대화문과 같습니다.
 - 영어 발음은 Google Cloud TTS(Chirp 3 HD)로 미리 만든 mp3 5,223개를 앱에 포함해 오프라인으로 재생하고, 파일이 없거나 실패하면 `expo-speech`로 대신 읽습니다. (`npm run audio`로 다시 만들 수 있고, `.env`가 필요합니다. `.env.example` 참고)
 - 회독 진행, 오늘 본 카드 수, 연속 학습일은 기기에 저장됩니다 (AsyncStorage). 설정에서 백업을 내보내고 가져올 수 있습니다.
 
@@ -33,6 +35,8 @@ npm install
 npm start          # Expo Go 앱으로 QR 코드를 스캔
 npm run web        # 브라우저에서 보기
 npm run typecheck
+npm test           # 진도·백업 호환 테스트
+node scripts/check-passages.cjs   # 짧은글 분량·음성 점검
 ```
 
 ## 구조
@@ -44,9 +48,9 @@ src/progress.ts          회독·진도 저장 로직, 저장값 검증
 src/backup.ts            백업 내보내기·가져오기
 src/speech.ts            포함된 음성 재생, 내장 음성 대체
 src/audio/               음성 파일 목록(manifest.ts는 자동 생성)
-src/data/                단어·구동사·문장·대화문 데이터
+src/data/                단어·구동사·문장·대화문·짧은글 데이터
 src/components/          공통 텍스트(폰트), 아이콘, 버튼
-src/screens/             홈 · 덱 · 세트 목록 · 학습 · 퀴즈 · 대화문 · 기록 · 설정
+src/screens/             홈 · 덱 · 세트 목록 · 학습 · 퀴즈 · 대화문 · 짧은글 · 기록 · 설정
 docs/                    스토어 문구, 출시 가이드(release-guide.md), 스크린샷
 ```
 

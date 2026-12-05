@@ -1,7 +1,7 @@
 // 카드 문구를 Google Cloud Text-to-Speech(Chirp 3 HD)로 미리 음성 파일(mp3)로 만든다.
 // 앱이 실행 중에 서버를 부르지 않도록, 개발자 PC에서 한 번만 돌리는 스크립트다.
 //
-// 단어·구동사·문장·예문·대화문을 모두 만든다.
+// 단어·구동사·문장·예문·대화문·짧은글을 모두 만든다.
 // 목소리는 두 가지다. main(기본)은 단어·구동사·문장·예문을 읽고,
 // 대화문에서는 A(상대방)는 main, B(나)는 alt로 번갈아 읽는다.
 //
@@ -63,18 +63,20 @@ function loadData() {
   const { cardDecks } = require(path.join(ROOT, 'src/data/decks.ts'));
   const { dialogues } = require(path.join(ROOT, 'src/data/dialogues.ts'));
   const { explainExpression } = require(path.join(ROOT, 'src/data/expressions.ts'));
-  return { cardDecks, dialogues, explainExpression };
+  const { passages } = require(path.join(ROOT, 'src/data/passages.ts'));
+  return { cardDecks, dialogues, explainExpression, passages };
 }
 
 // 앱이 실제로 읽어 주는 문구. src/data/decks.ts 의 speakText, DialogueScreen 의 규칙과 같다
 function collectItems(scope) {
-  const { cardDecks, dialogues, explainExpression } = loadData();
+  const { cardDecks, dialogues, explainExpression, passages } = loadData();
   const items = [];
   for (const [deck, cards] of Object.entries(cardDecks)) {
     for (const c of cards) items.push({ text: deck === 'sentences' ? c.back : c.front, kind: deck, voice: 'main' });
     if (scope !== 'speakable' && deck !== 'sentences') for (const c of cards) items.push({ text: c.ex, kind: `${deck}-example`, voice: 'main' });
   }
   for (const d of dialogues) for (const l of d.lines) items.push({ text: l.en, kind: 'dialogue', voice: l.who === 'A' ? 'main' : 'alt' });
+  for (const p of passages) for (const x of p.sentences) items.push({ text: x.en, kind: 'passage', voice: 'main' });
   // 대화문 표현 설명: 표현과 예문 (덱에 있는 표현은 위에서 이미 들어 있다)
   for (const d of dialogues) {
     for (const e of d.expressions) {

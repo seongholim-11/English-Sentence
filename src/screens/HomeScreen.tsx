@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -8,12 +7,13 @@ import { ArrowRightIcon, FlameIcon } from '../components/Icons';
 import { Txt } from '../components/Txt';
 import { DeckId, DeckMeta, cardDecks, deckMeta, decks } from '../data/decks';
 import { dialogues } from '../data/dialogues';
+import { passages } from '../data/passages';
 import { Progress, SetRef, dueIds, roundState, todayCount, visibleStreak } from '../progress';
 import { colors, createStyles } from '../theme';
 
 // 아직 아무것도 공부하지 않은 새 사용자인지
 const isFresh = (p: Progress) =>
-  Object.keys(p.sets).length === 0 && p.dialogue.done.length === 0 && Object.keys(p.cards).length === 0 && p.streak === 0;
+  Object.keys(p.sets).length === 0 && p.dialogue.done.length === 0 && p.passage.done.length === 0 && Object.keys(p.cards).length === 0 && p.streak === 0;
 
 const WEEKDAYS = ['일', '월', '화', '수', '목', '금', '토'];
 
@@ -24,6 +24,7 @@ const withCommas = (n: number) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','
 // 홈의 '이어서' 버튼: 마지막으로 공부한 대화문이나 세트
 const continueOf = (p: Progress): { label: string; set: SetRef | null; deck: DeckId } => {
   if (p.lastDeck === 'dialogue') return { label: `대화문 ${p.dialogue.round}회독 이어서`, set: null, deck: 'dialogue' };
+  if (p.lastDeck === 'passage') return { label: `짧은글 ${p.passage.round}회독 이어서`, set: null, deck: 'passage' };
   const name = deckMeta(p.lastDeck).name;
   if (p.lastSet?.deck === p.lastDeck) {
     const round = roundState(p, p.lastSet).round;
@@ -36,6 +37,10 @@ export const deckStats = (p: Progress, d: DeckMeta) => {
   if (d.id === 'dialogue') {
     const total = dialogues.length;
     return { pct: (p.dialogue.done.length / total) * 100, progress: `${p.dialogue.done.length} / ${total}편` };
+  }
+  if (d.id === 'passage') {
+    const total = passages.length;
+    return { pct: (p.passage.done.length / total) * 100, progress: `${p.passage.done.length} / ${total}편` };
   }
   const total = cardDecks[d.id].length;
   const done = p.mastered[d.id].length;
@@ -129,13 +134,15 @@ export function HomeScreen({ progress, onReview, onOpenDeck, onOpenSet, onNaviga
 }
 
 const CARD_GAP = 12;
-const CARD_MAX_H = 150;
-const CARD_MIN_H = 120;
 
-// 복습 카드: 영단어·구동사·문장은 오늘 복습할 장수, 대화문은 다음 편
+// 복습 카드: 영단어·구동사·문장은 오늘 복습할 장수, 대화문·짧은글은 다음 편
 const reviewOf = (p: Progress, d: DeckMeta): { big: string; unit: string; note: string; active: boolean } => {
   if (d.id === 'dialogue') {
     return { big: String(p.dialogue.pos + 1), unit: `/ ${dialogues.length}편`, note: '다음 대화문 이어서', active: true };
+  }
+  if (d.id === 'passage') {
+    const index = passages.findIndex((x) => x.id === p.passage.pos);
+    return { big: String(index + 1), unit: `/ ${passages.length}편`, note: '다음 짧은글 이어서', active: true };
   }
   const n = dueIds(p, d.id).length;
   return n > 0
@@ -143,7 +150,7 @@ const reviewOf = (p: Progress, d: DeckMeta): { big: string; unit: string; note: 
     : { big: '0', unit: '장', note: '오늘 복습 끝', active: false };
 };
 
-// 덱마다 복습 카드 하나. 남은 공간에 맞춰 줄어들어 홈이 스크롤 없이 한 화면에 들어간다
+// 덱마다 복습 카드 하나. 두 개씩 놓고 남는 하나는 전체 폭. 글자가 커지면 카드가 늘어나고 화면은 스크롤된다
 function ReviewSection({
   progress,
   onReview,
@@ -151,13 +158,11 @@ function ReviewSection({
   progress: Progress;
   onReview: (id: DeckId) => void;
 }) {
-  const [gridH, setGridH] = useState(0);
   const rows: DeckMeta[][] = [];
   for (let i = 0; i < decks.length; i += 2) rows.push(decks.slice(i, i + 2));
-  const cardH = Math.max(CARD_MIN_H, Math.min(CARD_MAX_H, (gridH - CARD_GAP * (rows.length - 1)) / rows.length));
 
   return (
-    <View style={{ flex: 1, gap: 12 }}>
+    <View style={{ gap: 12 }}>
       <View style={styles.sectionHead}>
         <Txt size={17} weight={600}>
           오늘의 복습
@@ -166,9 +171,8 @@ function ReviewSection({
           탭해서 바로 시작
         </Txt>
       </View>
-      <View style={{ flex: 1, gap: CARD_GAP }} onLayout={(e) => setGridH(e.nativeEvent.layout.height)}>
-        {gridH > 0 &&
-          rows.map((row, i) => (
+      <View style={{ gap: CARD_GAP }}>
+        {rows.map((row, i) => (
             <View key={i} style={styles.row}>
               {row.map((d) => {
                 const r = reviewOf(progress, d);
@@ -178,7 +182,7 @@ function ReviewSection({
                     accessibilityRole="button"
                     accessibilityLabel={`${d.name} 복습`}
                     onPress={() => onReview(d.id)}
-                    style={({ pressed }) => [styles.deck, { height: cardH }, !r.active && { opacity: 0.6 }, pressed && { opacity: 0.85 }]}
+                    style={({ pressed }) => [styles.deck, !r.active && { opacity: 0.6 }, pressed && { opacity: 0.85 }]}
                   >
                     <View style={styles.deckTop}>
                       <View style={[styles.mono, { backgroundColor: d.soft }]}>
@@ -207,7 +211,7 @@ function ReviewSection({
                 );
               })}
             </View>
-          ))}
+        ))}
       </View>
     </View>
   );
@@ -252,6 +256,8 @@ const styles = createStyles(() => ({
     borderColor: colors.border,
     borderRadius: 20,
     padding: 14,
+    minHeight: 124,
+    gap: 10,
     justifyContent: 'space-between',
   },
   deckTop: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: 10 },

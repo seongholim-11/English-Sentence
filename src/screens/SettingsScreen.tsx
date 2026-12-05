@@ -432,7 +432,7 @@ export function SettingsScreen({
               발음
             </Txt>
             <Txt size={13} color={colors.muted}>
-              카드의 스피커 버튼과 대화문에서 읽어 주는 속도예요.
+              카드의 스피커 버튼과 대화문·짧은글에서 읽어 주는 속도예요.
             </Txt>
           </View>
           <View style={styles.presets}>
@@ -620,7 +620,7 @@ export function SettingsScreen({
                       이 백업으로 바꿀까요?
                     </Txt>
                     <Txt size={13} color={colors.muted} lineHeight={1.5}>
-                      {`외운 카드 ${Object.values(preview.progress.mastered).reduce((n, ids) => n + ids.length, 0)}장 · 공부한 날 ${preview.progress.studyDays}일 · 연속 ${preview.progress.streak}일 · 외운 대화문 ${preview.progress.dialogue.done.length}편`}
+                      {`외운 카드 ${Object.values(preview.progress.mastered).reduce((n, ids) => n + ids.length, 0)}장 · 공부한 날 ${preview.progress.studyDays}일 · 연속 ${preview.progress.streak}일 · 외운 대화문 ${preview.progress.dialogue.done.length}편 · 외운 짧은글 ${preview.progress.passage.done.length}편`}
                     </Txt>
                     {preview.exportedAt && (
                       <Txt size={12} color={colors.muted}>

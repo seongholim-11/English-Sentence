@@ -12,7 +12,7 @@ import { colors, createStyles } from '../theme';
 
 export type HideMode = 'en' | 'ko' | 'none';
 
-const HIDE_OPTIONS: { id: HideMode; label: string; short: string }[] = [
+export const HIDE_OPTIONS: { id: HideMode; label: string; short: string }[] = [
   { id: 'en', label: '영어 가리기', short: '영어 가림' },
   { id: 'ko', label: '한국어 가리기', short: '한글 가림' },
   { id: 'none', label: '모두 보기', short: '모두 보기' },

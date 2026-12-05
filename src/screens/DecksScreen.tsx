@@ -1,4 +1,4 @@
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Bar } from '../components/Bits';
@@ -18,7 +18,7 @@ type Props = {
 };
 
 const detail = (d: DeckMeta, p: Progress) =>
-  d.id === 'dialogue' ? `${p.dialogue.round}회독 중` : `${setCount(d.id)}세트 · ${getSetSize()}장씩`;
+  d.id === 'dialogue' ? `${p.dialogue.round}회독 중` : d.id === 'passage' ? `${p.passage.round}회독 중` : `${setCount(d.id)}세트 · ${getSetSize()}장씩`;
 
 export function DecksScreen({ progress, onOpenDeck, onSearch, onNavigate }: Props) {
   const insets = useSafeAreaInsets();
@@ -57,7 +57,7 @@ export function DecksScreen({ progress, onOpenDeck, onSearch, onNavigate }: Prop
             </Txt>
           </Pressable>
         </View>
-        <View style={styles.list}>
+        <ScrollView style={{ flex: 1 }} contentContainerStyle={styles.list} showsVerticalScrollIndicator={false}>
           {decks.map((d) => {
             const s = deckStats(progress, d);
             return (
@@ -90,7 +90,7 @@ export function DecksScreen({ progress, onOpenDeck, onSearch, onNavigate }: Prop
               </Pressable>
             );
           })}
-        </View>
+        </ScrollView>
       </View>
       <BottomNav active="decks" onNavigate={onNavigate} />
     </View>
@@ -125,10 +125,13 @@ const styles = createStyles(() => ({
     borderWidth: 1,
     borderColor: colors.border,
   },
-  list: { flex: 1, gap: 12 },
+  list: { flexGrow: 1, gap: 12 },
+  // 남는 높이는 나눠 갖고, 작은 화면에서는 줄지 않고 스크롤된다
   row: {
-    flex: 1,
+    flexGrow: 1,
+    minHeight: 84,
     maxHeight: 130,
+    paddingVertical: 10,
     flexDirection: 'row',
     alignItems: 'center',
     gap: 16,

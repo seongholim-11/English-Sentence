@@ -11,6 +11,11 @@ import { speak, stopSpeech } from '../speech';
 import { colors, createStyles } from '../theme';
 import { HIDE_OPTIONS, HideMode } from './DialogueScreen';
 
+// 짧은글은 영어·한국어를 둘 다 가리고 듣기부터 시작할 수 있다 (기본값)
+export type PassageHideMode = HideMode | 'all';
+
+const OPTIONS: { id: PassageHideMode; label: string; short: string }[] = [{ id: 'all', label: '모두 가리기', short: '모두 가림' }, ...HIDE_OPTIONS];
+
 // 전체 듣기의 문장 사이, 따라 읽기의 쉼(읽은 시간 대비 배율과 범위), 한 문장의 제한 시간
 const GAP_MS = 400;
 const FOLLOW_RATIO = 1.2;
@@ -25,9 +30,9 @@ type Props = {
   index: number;
   count: number;
   round: number;
-  hide: HideMode;
+  hide: PassageHideMode;
   shown: Record<number, boolean>;
-  onHide: (mode: HideMode) => void;
+  onHide: (mode: PassageHideMode) => void;
   onToggleLine: (i: number) => void;
   onReset: () => void;
   onDone: () => void;
@@ -45,7 +50,8 @@ function KeepAwake() {
 export function PassageScreen(props: Props) {
   const { passage, index, count, round, hide, shown, onHide, onToggleLine, onReset, onDone, onBack, rate } = props;
   const insets = useSafeAreaInsets();
-  const compact = useWindowDimensions().width < 360;
+  // 가리기 버튼이 네 개라 폰 폭에서는 짧은 문구를 써야 한 줄에 담긴다
+  const compact = useWindowDimensions().width < 420;
 
   const [mode, setMode] = useState<Mode | null>(null);
   const [current, setCurrent] = useState(0);
@@ -107,7 +113,7 @@ export function PassageScreen(props: Props) {
   const tap = (i: number) => {
     if (mode) stopAll();
     // 누른 뒤에 영어가 보이는 상태라면 발음도 들려준다 (대화문과 같은 규칙)
-    if (!shown[i] || hide !== 'en') speak(passage.sentences[i].en, rate);
+    if (!shown[i] || hide === 'ko' || hide === 'none') speak(passage.sentences[i].en, rate);
     onToggleLine(i);
   };
 
@@ -182,7 +188,7 @@ export function PassageScreen(props: Props) {
       </View>
 
       <View accessibilityRole="radiogroup" accessibilityLabel="가리기 방식" style={styles.segment}>
-        {HIDE_OPTIONS.map((o) => {
+        {OPTIONS.map((o) => {
           const on = o.id === hide;
           return (
             <Pressable key={o.id} accessibilityRole="radio" accessibilityState={{ selected: on }} onPress={() => onHide(o.id)} style={[styles.segBtn, on && styles.segOn]}>
@@ -202,17 +208,17 @@ export function PassageScreen(props: Props) {
   );
 }
 
-function Row({ sentence, open, hide, active, pausing, onPress }: { sentence: Sentence; open: boolean; hide: HideMode; active: boolean; pausing: boolean; onPress: () => void }) {
+function Row({ sentence, open, hide, active, pausing, onPress }: { sentence: Sentence; open: boolean; hide: PassageHideMode; active: boolean; pausing: boolean; onPress: () => void }) {
   return (
     <Pressable accessibilityRole="button" accessibilityState={{ selected: active }} onPress={onPress} style={[styles.row, active && styles.rowActive]}>
-      {open || hide !== 'en' ? (
+      {open || hide === 'ko' || hide === 'none' ? (
         <Txt size={16} weight={500} lineHeight={1.45}>
           {sentence.en}
         </Txt>
       ) : (
         <Hidden label="영어 문장 · 탭해서 보기" />
       )}
-      {open || hide !== 'ko' ? (
+      {open || hide === 'en' || hide === 'none' ? (
         <Txt size={13} lineHeight={1.45} color={colors.muted}>
           {sentence.ko}
         </Txt>

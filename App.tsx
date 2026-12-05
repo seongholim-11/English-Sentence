@@ -28,7 +28,7 @@ import { DecksScreen } from './src/screens/DecksScreen';
 import { DialogueListScreen } from './src/screens/DialogueListScreen';
 import { DoneScreen } from './src/screens/DoneScreen';
 import { PassageListScreen } from './src/screens/PassageListScreen';
-import { PassageScreen } from './src/screens/PassageScreen';
+import { PassageHideMode, PassageScreen } from './src/screens/PassageScreen';
 import { HomeScreen } from './src/screens/HomeScreen';
 import { SettingsScreen } from './src/screens/SettingsScreen';
 import { QuizScreen } from './src/screens/QuizScreen';
@@ -83,6 +83,7 @@ export default function App() {
   const [revealed, setRevealed] = useState(false);
   const [hide, setHide] = useState<HideMode>('en');
   const [shown, setShown] = useState<Record<number, boolean>>({});
+  const [passageHide, setPassageHide] = useState<PassageHideMode>('all');
 
   // 앱을 켜 둔 채 자정이 지나거나 다시 앞으로 오면 홈의 날짜·복습 장수를 새로 그린다
   const [, setDay] = useState(dateKey());
@@ -168,10 +169,10 @@ export default function App() {
     setScreen({ name: 'dialogue', index });
   };
 
-  // 짧은글 한 편을 연다. 가리기 상태는 대화문과 같은 값을 쓰고 열 때마다 처음으로 돌린다
+  // 짧은글 한 편을 연다. 열 때마다 영어·한국어를 모두 가린 상태로 시작한다
   const openPassage = (id: string) => {
     setLastDeck('passage');
-    setHide('en');
+    setPassageHide('all');
     setShown({});
     setScreen({ name: 'passage', id });
   };
@@ -389,10 +390,10 @@ export default function App() {
           index={index}
           count={passages.length}
           round={progress.passage.round}
-          hide={hide}
+          hide={passageHide}
           shown={shown}
           onHide={(m) => {
-            setHide(m);
+            setPassageHide(m);
             setShown({});
           }}
           onToggleLine={(i) => setShown((s) => ({ ...s, [i]: !s[i] }))}

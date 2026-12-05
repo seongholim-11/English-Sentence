@@ -14,7 +14,7 @@ export type Card = {
 };
 
 export type CardDeckId = 'words' | 'phrasal' | 'sentences';
-export type DeckId = CardDeckId | 'dialogue';
+export type DeckId = CardDeckId | 'dialogue' | 'passage';
 
 export type DeckMeta = {
   id: DeckId;
@@ -190,6 +190,7 @@ export const decks: DeckMeta[] = [
   deckMeta0({ id: 'phrasal', name: '구동사', sub: 'Phrasal verbs', mono: 'PV', color: '#E8752A', bigFront: true }, { soft: '#FDEBDD', deep: '#A84A10' }, { soft: '#3D2A1B', deep: '#F5A872' }),
   deckMeta0({ id: 'sentences', name: '문장', sub: 'Sentences', mono: 'S.', color: '#1A9E7A', bigFront: false }, { soft: '#DDF3EC', deep: '#0F6E54' }, { soft: '#18362D', deep: '#6FD6B5' }),
   deckMeta0({ id: 'dialogue', name: '대화문', sub: 'Dialogues', mono: 'A·B', color: '#7A4DE0', bigFront: false }, { soft: '#ECE4FB', deep: '#5630B0' }, { soft: '#2D2347', deep: '#B9A0F5' }),
+  deckMeta0({ id: 'passage', name: '짧은글', sub: 'Passages', mono: '¶', color: '#D6457A', bigFront: false }, { soft: '#FBE3EC', deep: '#A4254F' }, { soft: '#43202E', deep: '#F59BBB' }),
 ];
 
 export const deckMeta = (id: DeckId): DeckMeta => decks.find((d) => d.id === id) ?? decks[1];

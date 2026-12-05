@@ -5,7 +5,8 @@ import { Progress, dateKey, sanitize } from './progress';
 
 // 학습 기록을 텍스트(JSON)로 내보내고 다시 가져온다. 서버를 거치지 않고, 내보낸 내용은 이용자가 직접 보관한다.
 export const BACKUP_APP = 'lingoloop';
-export const BACKUP_VERSION = 1;
+// 2: 짧은글 진도 추가. 1 백업은 그대로 읽는다
+export const BACKUP_VERSION = 2;
 const MAX_BACKUP_CHARS = 5_000_000;
 
 export const backupFileName = (d: Date = new Date()) => `lingoloop-backup-${dateKey(d)}.json`;

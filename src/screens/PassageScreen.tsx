@@ -37,7 +37,8 @@ type Props = {
 
 // 소리가 흐르는 동안에만 화면을 켜 둔다
 function KeepAwake() {
-  useKeepAwake();
+  // 웹은 화면 잠금 방지를 못 켠 상태에서 끄면 오류를 내므로 해제 경고는 무시한다
+  useKeepAwake(undefined, { suppressDeactivateWarnings: true });
   return null;
 }
 
@@ -125,11 +126,17 @@ export function PassageScreen(props: Props) {
 
   const total = passage.sentences.length;
 
+  // 화면을 바꾸기 전에 예약한 쉼을 먼저 지운다 (정리 효과보다 타이머가 먼저 터지지 않게)
+  const leave = (go: () => void) => {
+    stopAll();
+    go();
+  };
+
   return (
     <View style={[styles.root, { paddingTop: insets.top + 8, paddingBottom: Math.max(insets.bottom, 30) }]}>
       {mode && <KeepAwake />}
       <View style={styles.header}>
-        <IconButton label="짧은글 목록으로" onPress={onBack} />
+        <IconButton label="짧은글 목록으로" onPress={() => leave(onBack)} />
         <View style={{ flex: 1, gap: 2 }}>
           <Txt size={16} weight={600}>
             {passage.title}
@@ -189,7 +196,7 @@ export function PassageScreen(props: Props) {
 
       <View style={styles.actions}>
         <Btn label="다시 가리기" height={42} size={15} onPress={onReset} style={{ flex: 1 }} />
-        <Btn label="다 외웠어요" height={42} size={15} primary onPress={onDone} style={{ flex: 1, borderWidth: 0 }} />
+        <Btn label="다 외웠어요" height={42} size={15} primary onPress={() => leave(onDone)} style={{ flex: 1, borderWidth: 0 }} />
       </View>
     </View>
   );

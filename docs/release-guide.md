@@ -23,9 +23,11 @@
 5. 문구: `docs/store-listing.md`에서 부제, 프로모션 텍스트, 키워드, 설명, "이 버전의 새로운 기능 (1.1.0)"을 붙여 넣습니다.
 6. 심사 메모: `docs/app-review-notes.md`의 "1.1.0 심사 메모".
 7. 빌드를 선택하고 **심사를 위해 제출**합니다.
-8. (선택) 지원·방침 페이지는 `main`을 푸시하면 GitHub Pages에 반영됩니다.
+8. (선택) 지원·방침 페이지는 공개 저장소 `seongholim-11/seongholim-11.github.io`에서 고칩니다. 이 저장소를 푸시해도 바뀌지 않습니다.
 
 개인정보 수집 항목("데이터 수집 안 함")과 연령 등급(12+)은 바뀌지 않습니다.
+
+> **다음 버전을 낼 때:** App Store Connect의 지원 URL이 아직 `https://github.com/seongholim-11/English-Sentence/issues`입니다. 이 저장소를 비공개로 돌리면 열리지 않으므로, 다음 버전에서 `https://seongholim-11.github.io/English-Sentence/support/`로 바꾸세요. 방침·지원 페이지는 공개 저장소 `seongholim-11.github.io`로 옮겨졌고 주소는 그대로입니다.
 
 아래는 1.0.0 첫 출시 때의 가이드입니다.
 
@@ -39,7 +41,7 @@
 | iOS 번들(`expo export --platform ios`) | 성공 (Hermes 번들 약 4MB, 음성·폰트 포함 전체 약 66MB) |
 | 앱 이름 / Bundle ID | 링고루프 / `com.damadu.lingoloop` |
 | 버전 | `1.1.0` (1.0.1은 출시됨), 빌드 번호는 EAS가 자동으로 올림 (`eas.json`의 `autoIncrement`) |
-| 개인정보처리방침 / 지원 | https://seongholim-11.github.io/English-Sentence/privacy/ , .../support/ (`site/` 폴더만 GitHub Pages로 배포. 앱 웹 버전은 올리지 않음) |
+| 개인정보처리방침 / 지원 | https://seongholim-11.github.io/English-Sentence/privacy/ , .../support/ (공개 저장소 `seongholim-11/seongholim-11.github.io`의 `English-Sentence/` 폴더. 앱 웹 버전은 올리지 않음) |
 | 스토어 문구 | `docs/store-listing.md` — 글자 수 제한 안에서 최종본 |
 | 스크린샷 | `docs/screenshots/` — 웹 캡처본(주의사항은 store-listing 참고) |
 | 직접 확인 못 한 것 | 실기기 동작 전부, iOS 빌드·서명·업로드, 앱스토어 이름 중복 여부 |

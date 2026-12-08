@@ -72,4 +72,18 @@ test('백업: 버전 2로 내보내고 1·2는 읽고 3은 거절', () => {
   assert.strictEqual(parseBackup(wrap(3)).ok, false);
 });
 
+const { shouldAskReview } = loadTs('src/reviewPrompt.ts');
+test('평점 요청: 공부한 날 3일부터', () => {
+  assert.strictEqual(shouldAskReview(2, null, '2026-12-08'), false);
+  assert.strictEqual(shouldAskReview(3, null, '2026-12-08'), true);
+});
+test('평점 요청: 마지막 요청 후 120일', () => {
+  assert.strictEqual(shouldAskReview(10, '2026-12-08', '2026-12-08'), false);
+  assert.strictEqual(shouldAskReview(10, '2026-08-11', '2026-12-08'), false);
+  assert.strictEqual(shouldAskReview(10, '2026-08-10', '2026-12-08'), true);
+});
+test('평점 요청: 깨진 날짜는 요청한 적 없음', () => {
+  assert.strictEqual(shouldAskReview(10, 'garbage', '2026-12-08'), true);
+});
+
 console.log(`통과 ${n}건`);

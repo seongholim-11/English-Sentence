@@ -12,12 +12,13 @@ import {
 } from '@expo-google-fonts/space-grotesk';
 import { useFonts } from 'expo-font';
 import { StatusBar } from 'expo-status-bar';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, AppState, BackHandler, View, useColorScheme } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { Tab } from './src/components/BottomNav';
 import { stopSpeech } from './src/speech';
+import { REVIEW_DELAY_MS, maybeAskReview } from './src/reviewPrompt';
 import { LoadErrorScreen, ResetNoticeBanner, SaveErrorBanner } from './src/components/Notice';
 import { CardDeckId, DeckId, applySetSize, deckMeta } from './src/data/decks';
 import { dialogues } from './src/data/dialogues';
@@ -125,6 +126,18 @@ export default function App() {
     setScreen({ name: 'passages' });
   };
 
+  // 평점 요청: 성취한 동작(회독 완료, 대화문·짧은글 완료)이 표시해 두면, 바뀐 화면이 1초 유지될 때 요청한다.
+  // 1초 안에 다른 화면으로 가면 타이머를 지운다. 공부한 날 수는 타이머 시점의 최신 값을 쓴다
+  const reviewNext = useRef(false);
+  const studyDays = useRef(0);
+  studyDays.current = progress?.studyDays ?? 0;
+  useEffect(() => {
+    if (!reviewNext.current) return;
+    reviewNext.current = false;
+    const t = setTimeout(() => maybeAskReview(studyDays.current), REVIEW_DELAY_MS);
+    return () => clearTimeout(t);
+  }, [screen]);
+
   // 안드로이드 뒤로 가기: 학습·완료 → 세트 목록 → 홈
   useEffect(() => {
     const sub = BackHandler.addEventListener('hardwareBackPress', () => {
@@ -189,7 +202,10 @@ export default function App() {
     const { round, pos } = roundState(progress, s);
     const result = mark(s, knew, { round, pos });
     setRevealed(false);
-    if (result) setScreen({ name: 'done', result });
+    if (result) {
+      reviewNext.current = true;
+      setScreen({ name: 'done', result });
+    }
   };
 
   const startQuiz = (s: SetRef) => {
@@ -229,6 +245,7 @@ export default function App() {
     stopSpeech();
     setShown({});
     const next = completeDialogue(index);
+    reviewNext.current = true;
     if (next === null) goHome();
     else setScreen({ name: 'dialogue', index: next });
   };
@@ -237,6 +254,7 @@ export default function App() {
     stopSpeech();
     setShown({});
     const next = completePassage(id);
+    reviewNext.current = true;
     if (next === null) goHome();
     else setScreen({ name: 'passage', id: next });
   };

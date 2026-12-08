@@ -1,5 +1,18 @@
 # iOS 출시 가이드 (링고루프)
 
+## 1.2.0 업데이트 순서
+
+변경: 평점 요청(공부한 날 3일 이상, 회독·대화문·짧은글 완료 1초 뒤, 120일에 한 번, Apple 기본 창). 설계는 `docs/superpowers/specs/2026-12-08-review-prompt-design.md`.
+
+1. `eas.cmd build --platform ios --profile production` → `eas.cmd submit --platform ios --latest`
+2. App Store Connect에서 버전 `1.2.0` 생성, 빌드 선택, "이 버전의 새로운 기능"은 `docs/store-listing.md`의 1.2.0 문구
+3. **지원 URL을 `https://seongholim-11.github.io/English-Sentence/support/`로 변경** (지금은 GitHub 이슈 주소)
+4. 스크린샷·설명은 바뀌지 않음. 심사 제출
+5. 승인 뒤 저장소 비공개: `gh repo edit seongholim-11/English-Sentence --visibility private --accept-visibility-change-consequences`
+
+평점 창 확인: TestFlight에서는 뜨지 않습니다. 개발 빌드(`eas build --profile development`)에서는 조건이 맞으면 뜨지만 실제로 제출되지 않습니다. 출시된 앱에서도 iOS가 연 3회까지만 띄웁니다.
+
+
 ## 1.1.0 업데이트 순서 (이번에 할 일)
 
 준비된 것: 버전 `1.1.0`, 새 음성 195개, 스토어 문구, 심사 메모, 스크린샷(iPhone·iPad 각 9장).

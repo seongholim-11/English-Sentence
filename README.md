@@ -66,7 +66,7 @@
 | 화면 전환 | 라이브러리 없이 `App.tsx`의 화면 상태(`Screen` 유니온)로 전환 |
 | 저장 | AsyncStorage (`dasibom/progress/v1` 한 곳에 JSON), 불러올 때 필드별 검증 |
 | 음성 | `expo-audio`로 내장 mp3 재생, 실패 시 `expo-speech`(기기 음성) |
-| 기타 | `expo-notifications`(로컬 알림), `expo-keep-awake`, `react-native-svg`, Space Grotesk · IBM Plex Sans KR |
+| 기타 | `expo-notifications`(로컬 알림), `expo-keep-awake`, `expo-store-review`(평점 요청), `react-native-svg`, Space Grotesk · IBM Plex Sans KR |
 | 음성 생성(개발 시) | Google Cloud Text-to-Speech (Chirp 3 HD), `gcloud` ADC 인증 |
 | 빌드·배포 | EAS Build, EAS Submit, App Store Connect |
 | 테스트·점검 | `tsc`, Node `assert` 스크립트, 콘텐츠 점검 스크립트 |
